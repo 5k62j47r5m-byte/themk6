@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Home as HomeIcon, Dumbbell, Moon, Activity, CalendarDays, Flame, Wallet } from "lucide-react";
+import { Home as HomeIcon, Dumbbell, Moon, Activity, CalendarDays, Flame, Wallet, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import AuthGate from "@/components/AuthGate.jsx";
 
 // ─── PALETTE ──────────────────────────────────────────────────────────────────
 // Thragg:       #C84B20 brick-orange · #9AA4AE battleship grey · #2A2C2E charcoal
@@ -1662,7 +1663,7 @@ const Budget = ({data,setData}) => {
 
 
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
-export default function Mk1() {
+function MkAppInner({onSignOut}) {
   const [active,setActive]=useState("home");
   const [date,setDate]=useState(today());
   const [data,saveCloud,loaded]=useCloud();
@@ -1777,11 +1778,19 @@ export default function Mk1() {
         <main style={{flex:1,display:"flex",flexDirection:"column",minWidth:0}}>
           <div style={{
             padding:"22px 36px 18px",borderBottom:`1px solid ${C.rule}`,
-            background:`linear-gradient(180deg, ${C.base}, ${C.void})`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,
+            background:`linear-gradient(180deg, ${C.base}, ${C.void})`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,position:"relative",
           }}>
             <div style={{fontSize:28,fontWeight:800,letterSpacing:"0.08em",color:C.white,lineHeight:1,textAlign:"center",textShadow:`0 0 22px ${GLOW_Y}`}}>
               {VERSION}
             </div>
+            <button type="button" onClick={onSignOut} aria-label="Sign out" style={{
+              position:"absolute",right:20,display:"flex",alignItems:"center",gap:7,
+              padding:"9px 12px",borderRadius:999,border:`1px solid ${C.rim}`,
+              background:"transparent",color:C.silver,fontFamily:"inherit",...T.micro,
+              cursor:"pointer",
+            }}>
+              <LogOut size={15}/><span className="signout-label">Sign out</span>
+            </button>
           </div>
 
           <div style={{flex:1,overflowY:"auto",padding:"36px 36px 120px"}}>
@@ -1820,9 +1829,14 @@ export default function Mk1() {
 
 
       <style>{`
-        @media(max-width:660px){.sidebar{display:none!important;}.mwm{display:block!important;}}
+        @media(max-width:660px){.sidebar{display:none!important;}.mwm{display:block!important;}.signout-label{display:none;}}
         @media(min-width:661px){.mnav{display:none!important;}}
       `}</style>
     </div>
   );
+}
+
+
+export default function Mk1() {
+  return <AuthGate>{({signOut})=><MkAppInner onSignOut={signOut}/>}</AuthGate>;
 }
