@@ -16,34 +16,35 @@ export type Database = {
     Tables: {
       mk_state: {
         Row: {
-          budget: Json
+          budget: NonNullable<Json>
           id: string
-          maxw: Json
-          metrics: Json
-          sleep: Json
-          tasks: Json
+          maxw: NonNullable<Json>
+          metrics: NonNullable<Json>
+          sleep: NonNullable<Json>
+          tasks: NonNullable<Json>
           updated_at: string
-          workouts: Json
+          workouts: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          budget?: Json
+          budget?: NonNullable<Json>
           id?: string
-          maxw?: Json
-          metrics?: Json
-          sleep?: Json
-          tasks?: Json
+          maxw?: NonNullable<Json>
+          metrics?: NonNullable<Json>
+          sleep?: NonNullable<Json>
+          tasks?: NonNullable<Json>
           updated_at?: string
-          workouts?: Json
+          workouts?: NonNullable<Json>
         }
         Update: {
-          budget?: Json
+          budget?: NonNullable<Json>
           id?: string
-          maxw?: Json
-          metrics?: Json
-          sleep?: Json
-          tasks?: Json
+          maxw?: NonNullable<Json>
+          metrics?: NonNullable<Json>
+          sleep?: NonNullable<Json>
+          tasks?: NonNullable<Json>
           updated_at?: string
-          workouts?: Json
+          workouts?: NonNullable<Json>
         }
         Relationships: []
       }
